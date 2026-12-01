@@ -1,6 +1,6 @@
 {
   "name": "@julianagaibler/tint",
-  "version": "0.5.15",
+  "version": "0.5.16",
   "description": "A design foundation for Svelte and Astro projects: components, fonts, icons and styles.",
   "license": "MIT",
   "author": "Juliana Gaibler",
