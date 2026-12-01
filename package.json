@@ -90,7 +90,7 @@
     "focus-trap": "^8.2.2",
     "lodash-es": "^4.17.22",
     "match-sorter": "^8.2.0",
-    "sass": "^1.97.2",
+    "sass": "~1.102.0",
     "svelte": "^5.16.0"
   },
   "devDependencies": {

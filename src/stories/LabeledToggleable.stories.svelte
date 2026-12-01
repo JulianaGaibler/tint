@@ -171,8 +171,9 @@
             <button
               type="button"
               style="color: inherit; text-decoration: underline; background: none; border: none; padding: 0; cursor: pointer;"
-              >a link</button
             >
+              a link
+            </button>
           </span>
         {/snippet}
 

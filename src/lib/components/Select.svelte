@@ -88,9 +88,9 @@
         {#if item === SELECT_SEPARATOR}
           <hr />
         {:else}
-          <option value={item.value} disabled={item.disabled}
-            >{item.label}</option
-          >
+          <option value={item.value} disabled={item.disabled}>
+            {item.label}
+          </option>
         {/if}
       {/each}
     </select>

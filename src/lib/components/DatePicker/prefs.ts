@@ -8,10 +8,17 @@ export type DateOrder = 'DMY' | 'MDY' | 'YMD'
 /** The punctuation between date components. `'auto'` follows the locale. */
 export type DateSeparator = 'auto' | '/' | '-' | '.'
 
+/**
+ * How the month reads. `'numeric'` is `12/04/2026`; `'short'` spells the month
+ * out as a short name, as in `Dec 4, 2026`, and ignores `separator`.
+ */
+export type MonthStyle = 'numeric' | 'short'
+
 export interface DateFormatPreferences {
   dateOrder: DateOrder
   hourCycle: 12 | 24
   separator: DateSeparator
+  monthStyle: MonthStyle
 }
 
 const ORDER_KEYS: Record<string, DateOrder> = {
@@ -45,7 +52,7 @@ export function localeDefaults(locale?: string): DateFormatPreferences {
   }).resolvedOptions().hour12
   const hourCycle = hour12 ? 12 : 24
 
-  return { dateOrder, hourCycle, separator: 'auto' }
+  return { dateOrder, hourCycle, separator: 'auto', monthStyle: 'numeric' }
 }
 
 /**
@@ -118,7 +125,10 @@ export function parsePreferences(
   }
 
   if (typeof parsed !== 'object' || parsed === null) return {}
-  const { dateOrder, hourCycle, separator } = parsed as Record<string, unknown>
+  const { dateOrder, hourCycle, separator, monthStyle } = parsed as Record<
+    string,
+    unknown
+  >
 
   const result: Partial<DateFormatPreferences> = {}
   if (dateOrder === 'DMY' || dateOrder === 'MDY' || dateOrder === 'YMD') {
@@ -134,6 +144,9 @@ export function parsePreferences(
     separator === '.'
   ) {
     result.separator = separator
+  }
+  if (monthStyle === 'numeric' || monthStyle === 'short') {
+    result.monthStyle = monthStyle
   }
   return result
 }

@@ -15,11 +15,13 @@ const PREFS_24 = {
   dateOrder: 'DMY' as const,
   hourCycle: 24 as const,
   separator: 'auto' as const,
+  monthStyle: 'numeric' as const,
 }
 const PREFS_12 = {
   dateOrder: 'DMY' as const,
   hourCycle: 12 as const,
   separator: 'auto' as const,
+  monthStyle: 'numeric' as const,
 }
 
 function parts(over: Partial<DateParts> = {}): DateParts {
@@ -328,6 +330,39 @@ describe('clampDayToMonth', () => {
   it('clamps February 29 down when the year moves off a leap year', () => {
     expect(clampDayToMonth(parts({ year: 2026, month: 2, day: 29 })).day).toBe(
       28,
+    )
+  })
+})
+
+describe('buildSegments with a short month name', () => {
+  const short = (dateOrder: 'DMY' | 'MDY' | 'YMD') => ({
+    dateOrder,
+    hourCycle: 24 as const,
+    separator: 'auto' as const,
+    monthStyle: 'short' as const,
+  })
+  const parts = { year: 2026, month: 12, day: 4, hour: 0, minute: 0, second: 0 }
+
+  it('lays out month, day, year with a comma for MDY', () => {
+    const segs = buildSegments('date', short('MDY'), '/', parts)
+    expect(segs.map((s) => s.type)).toEqual([
+      'month',
+      'literal',
+      'day',
+      'literal',
+      'year',
+    ])
+    expect(segs.filter((s) => s.type === 'literal').map((s) => s.text)).toEqual(
+      [' ', ', '],
+    )
+    expect(segs[0].monthName).toBe(true)
+    expect(segs[2].unpadded).toBe(true)
+  })
+
+  it('ignores the separator preference', () => {
+    const segs = buildSegments('date', short('DMY'), '.', parts)
+    expect(segs.filter((s) => s.type === 'literal').map((s) => s.text)).toEqual(
+      [' ', ' '],
     )
   })
 })

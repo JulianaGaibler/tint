@@ -161,20 +161,20 @@
             <Button disabled small variant="ghost">Hello!</Button>
           </div>
           <div class="row">
-            <Button icon aria-label="home" variant="primary"
-              >{@html IconHome}</Button
-            >
+            <Button icon aria-label="home" variant="primary">
+              {@html IconHome}
+            </Button>
             <Button icon aria-label="home">{@html IconHome}</Button>
-            <Button icon aria-label="home" variant="ghost"
-              >{@html IconHome}</Button
-            >
-            <Button disabled icon aria-label="home" variant="primary"
-              >{@html IconHome}</Button
-            >
+            <Button icon aria-label="home" variant="ghost">
+              {@html IconHome}
+            </Button>
+            <Button disabled icon aria-label="home" variant="primary">
+              {@html IconHome}
+            </Button>
             <Button disabled icon aria-label="home">{@html IconHome}</Button>
-            <Button disabled icon aria-label="home" variant="ghost"
-              >{@html IconHome}</Button
-            >
+            <Button disabled icon aria-label="home" variant="ghost">
+              {@html IconHome}
+            </Button>
           </div>
           <div class="row">
             <Button loading variant="primary">Hello!</Button>
@@ -184,27 +184,27 @@
           <div class="row">
             <Button loading small variant="primary">Hi!</Button>
             <Button loading small>Hi!</Button>
-            <Button icon loading small aria-label="home"
-              >{@html IconHome}</Button
-            >
+            <Button icon loading small aria-label="home">
+              {@html IconHome}
+            </Button>
           </div>
           <div class="row">
             <Button icon aria-label="home" small>{@html IconHome}</Button>
-            <Button icon aria-label="home" small variant="primary"
-              >{@html IconHome}</Button
-            >
-            <Button icon aria-label="home" small variant="ghost"
-              >{@html IconHome}</Button
-            >
-            <Button disabled icon aria-label="home" small
-              >{@html IconHome}</Button
-            >
-            <Button disabled icon aria-label="home" small variant="primary"
-              >{@html IconHome}</Button
-            >
-            <Button disabled icon aria-label="home" small variant="ghost"
-              >{@html IconHome}</Button
-            >
+            <Button icon aria-label="home" small variant="primary">
+              {@html IconHome}
+            </Button>
+            <Button icon aria-label="home" small variant="ghost">
+              {@html IconHome}
+            </Button>
+            <Button disabled icon aria-label="home" small>
+              {@html IconHome}
+            </Button>
+            <Button disabled icon aria-label="home" small variant="primary">
+              {@html IconHome}
+            </Button>
+            <Button disabled icon aria-label="home" small variant="ghost">
+              {@html IconHome}
+            </Button>
           </div>
         </div>
       </div>
@@ -541,17 +541,17 @@
         <div class="rows">
           <div class="row">
             <Button onclick={() => (modalOpen1 = true)}>Open modal</Button>
-            <Button onclick={() => (modalOpen2 = true)}
-              >Open modal (uncloseable)</Button
-            >
+            <Button onclick={() => (modalOpen2 = true)}>
+              Open modal (uncloseable)
+            </Button>
           </div>
           <div class="row">
-            <Button onclick={() => openDialog1?.().then(console.log)}
-              >Open transactional dialog</Button
-            >
-            <Button onclick={() => openDialog2?.().then(console.log)}
-              >Open acknowledgment dialog</Button
-            >
+            <Button onclick={() => openDialog1?.().then(console.log)}>
+              Open transactional dialog
+            </Button>
+            <Button onclick={() => openDialog2?.().then(console.log)}>
+              Open acknowledgment dialog
+            </Button>
           </div>
         </div>
       </div>
@@ -595,28 +595,32 @@
         <h2>Toast</h2>
         <div class="rows">
           <div class="row">
-            <Button onclick={() => toast('This is a toast message')}
-              >Default</Button
-            >
+            <Button onclick={() => toast('This is a toast message')}>
+              Default
+            </Button>
             <Button onclick={() => toast.error('Error toast')}>Error</Button>
-            <Button onclick={() => toast.loading('Loading toast')}
-              >Loading</Button
-            >
+            <Button onclick={() => toast.loading('Loading toast')}>
+              Loading
+            </Button>
           </div>
           <div class="row">
             <Button
               onclick={() =>
                 toast('Event created', {
                   description: 'Scheduled for tomorrow at 3pm.',
-                })}>With Description</Button
+                })}
             >
+              With Description
+            </Button>
             <Button
               onclick={() =>
                 toast.promise(
                   new Promise((resolve) => setTimeout(resolve, 2000)),
                   { loading: 'Saving...', success: 'Saved!', error: 'Failed!' },
-                )}>Promise</Button
+                )}
             >
+              Promise
+            </Button>
           </div>
         </div>
       </div>
@@ -624,19 +628,19 @@
         <h2>Tooltips</h2>
         <div class="rows">
           <div class="row">
-            <button use:tooltip={{ text: 'Hello tooltip!' }}
-              >Hover for tooltip!</button
-            >
+            <button use:tooltip={{ text: 'Hello tooltip!' }}>
+              Hover for tooltip!
+            </button>
           </div>
         </div>
       </div>
     </div>
   {/each}
   <Modal bind:open={modalOpen1}>Hello!</Modal>
-  <Modal bind:open={modalOpen2} notClosable
-    ><p>Hello!</p>
-    <Button onclick={() => (modalOpen2 = false)}>Close</Button></Modal
-  >
+  <Modal bind:open={modalOpen2} notClosable>
+    <p>Hello!</p>
+    <Button onclick={() => (modalOpen2 = false)}>Close</Button>
+  </Modal>
   <Dialog
     bind:openDialog={openDialog1}
     variant="transaction"

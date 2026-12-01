@@ -113,13 +113,13 @@
     <div class="actions">
       {#if currentVariant === 'transaction'}
         <Button onclick={() => resolvePromise(false)}>Cancel</Button>
-        <Button onclick={() => resolvePromise(true)} variant="primary"
-          >{currentActionLabel || 'Okay'}</Button
-        >
+        <Button onclick={() => resolvePromise(true)} variant="primary">
+          {currentActionLabel || 'Okay'}
+        </Button>
       {:else}
-        <Button onclick={() => resolvePromise(true)}
-          >{currentActionLabel || 'OK'}</Button
-        >
+        <Button onclick={() => resolvePromise(true)}>
+          {currentActionLabel || 'OK'}
+        </Button>
       {/if}
     </div>
   </div>

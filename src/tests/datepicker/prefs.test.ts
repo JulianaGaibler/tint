@@ -13,6 +13,7 @@ describe('localeDefaults', () => {
       dateOrder: 'MDY',
       hourCycle: 12,
       separator: 'auto',
+      monthStyle: 'numeric',
     })
   })
 
@@ -21,6 +22,7 @@ describe('localeDefaults', () => {
       dateOrder: 'DMY',
       hourCycle: 24,
       separator: 'auto',
+      monthStyle: 'numeric',
     })
   })
 
@@ -29,6 +31,7 @@ describe('localeDefaults', () => {
       dateOrder: 'YMD',
       hourCycle: 24,
       separator: 'auto',
+      monthStyle: 'numeric',
     })
   })
 })

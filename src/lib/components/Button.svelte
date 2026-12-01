@@ -114,8 +114,10 @@
     class:icon
     class:small
     class={`tint--button tint--type-action ${_variant} ${className}`}
-    {...elementProps as Record<string, unknown>}>{@render children?.()}</span
+    {...elementProps as Record<string, unknown>}
   >
+    {@render children?.()}
+  </span>
 {:else if href}
   <a
     {download}
@@ -130,8 +132,10 @@
     class={`tint--button tint--type-action ${_variant} ${className}`}
     rel={external ? 'noopener' : undefined}
     target={external ? '_blank' : undefined}
-    {...elementProps}>{@render children?.()}</a
+    {...elementProps}
   >
+    {@render children?.()}
+  </a>
 {:else}
   <button
     disabled={isDisabled}

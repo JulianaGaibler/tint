@@ -84,6 +84,7 @@
     dateOrder: dateOrder ?? dateFormat.prefs.dateOrder,
     hourCycle: dateFormat.prefs.hourCycle,
     separator: dateFormat.prefs.separator,
+    monthStyle: dateFormat.prefs.monthStyle,
   })
   const separator = $derived(
     resolveSeparator(

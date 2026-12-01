@@ -83,6 +83,13 @@
   const monthFormatter = $derived(
     new Intl.DateTimeFormat(locale, { month: 'long' }),
   )
+  const shortMonthFormatter = $derived(
+    new Intl.DateTimeFormat(locale, { month: 'short' }),
+  )
+
+  function monthName(formatter: Intl.DateTimeFormat, month: number): string {
+    return formatter.format(new Date(2000, month - 1, 1))
+  }
 
   // Nothing typed into any segment yet. The resting, empty state has to
   // render as the empty string, separators included, since that state is
@@ -101,7 +108,11 @@
     if (segment.type === 'dayPeriod') {
       return segment.value === 1 ? resolvedLabels.pm : resolvedLabels.am
     }
-    return String(segment.value).padStart(segment.pad, '0')
+    if (segment.monthName) return monthName(shortMonthFormatter, segment.value)
+    return String(segment.value).padStart(
+      segment.unpadded ? 0 : segment.pad,
+      '0',
+    )
   }
 
   /**
@@ -111,7 +122,7 @@
   function spokenValue(segment: Segment): string {
     if (segment.value === null) return 'empty'
     if (segment.type === 'month') {
-      return monthFormatter.format(new Date(2000, segment.value - 1, 1))
+      return monthName(monthFormatter, segment.value)
     }
     if (segment.type === 'dayPeriod') {
       return segment.value === 1 ? resolvedLabels.pm : resolvedLabels.am
@@ -155,6 +166,38 @@
   let typedBuffer = $state('')
 
   let announcement = $state('')
+
+  // Letters typed into a month name segment, matched as a prefix of the month's
+  // name. Reset on a pause, so "d" then "e" reads "de" (Dec), but a "d" typed a
+  // moment later starts over.
+  let nameBuffer = ''
+  let nameTimer: ReturnType<typeof setTimeout> | undefined
+
+  function typeMonthLetter(letter: string) {
+    clearTimeout(nameTimer)
+    nameTimer = setTimeout(() => (nameBuffer = ''), 1000)
+    const candidate = (nameBuffer + letter).toLocaleLowerCase(locale)
+    const names = (formatter: Intl.DateTimeFormat) =>
+      Array.from({ length: 12 }, (_, i) =>
+        monthName(formatter, i + 1).toLocaleLowerCase(locale),
+      )
+    const short = names(shortMonthFormatter)
+    const long = names(monthFormatter)
+    let index = short.findIndex((n) => n.startsWith(candidate))
+    if (index === -1) index = long.findIndex((n) => n.startsWith(candidate))
+    if (index === -1) {
+      // No month starts with that run: treat the letter as the start of a new
+      // one, so a mistyped key does not jam the buffer.
+      nameBuffer = ''
+      const fresh = letter.toLocaleLowerCase(locale)
+      index = short.findIndex((n) => n.startsWith(fresh))
+      if (index === -1) return
+      nameBuffer = fresh
+    } else {
+      nameBuffer = candidate
+    }
+    segments[focusedIndex] = { ...segments[focusedIndex], value: index + 1 }
+  }
 
   /**
    * Applies the current segment's selection to the input: the whole segment
@@ -232,6 +275,7 @@
   function onBlur() {
     snapshot = null
     typedBuffer = ''
+    nameBuffer = ''
     onFocusChange?.(false)
   }
 
@@ -278,6 +322,7 @@
   }
 
   onDestroy(() => {
+    clearTimeout(nameTimer)
     window.removeEventListener('mousemove', onDragMove)
     window.removeEventListener('mouseup', onDragCleanup)
   })
@@ -327,6 +372,19 @@
     if (e.key.length === 1 && e.key >= '0' && e.key <= '9') {
       e.preventDefault()
       applyTyped(focusedIndex, Number(e.key))
+      return
+    }
+
+    if (
+      segment.monthName &&
+      e.key.length === 1 &&
+      /\p{L}/u.test(e.key) &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.altKey
+    ) {
+      e.preventDefault()
+      typeMonthLetter(e.key)
       return
     }
 

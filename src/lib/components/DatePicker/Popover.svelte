@@ -265,23 +265,27 @@
         small
         variant="ghost"
         aria-label="Previous month"
-        onclick={prevMonth}>{@html IconChevronLeft}</Button
+        onclick={prevMonth}
       >
-      <Button variant="ghost" small class="month" onclick={openMonthMenu}
-        >{monthLabel}</Button
-      >
+        {@html IconChevronLeft}
+      </Button>
+      <Button variant="ghost" small class="month" onclick={openMonthMenu}>
+        {monthLabel}
+      </Button>
       <ButtonMenu bind:contextClick={openMonthMenu} items={monthItems} />
-      <Button variant="ghost" small class="year" onclick={openYearMenu}
-        >{displayYear}</Button
-      >
+      <Button variant="ghost" small class="year" onclick={openYearMenu}>
+        {displayYear}
+      </Button>
       <ButtonMenu bind:contextClick={openYearMenu} items={yearItems} />
       <Button
         icon
         small
         variant="ghost"
         aria-label="Next month"
-        onclick={nextMonth}>{@html IconChevronRight}</Button
+        onclick={nextMonth}
       >
+        {@html IconChevronRight}
+      </Button>
     {/if}
     {#if showSettings}
       <Button
@@ -290,8 +294,10 @@
         variant="ghost"
         class="settings"
         aria-label="Date and time format settings"
-        onclick={() => (settingsOpen = true)}>{@html IconMore}</Button
+        onclick={() => (settingsOpen = true)}
       >
+        {@html IconMore}
+      </Button>
     {/if}
   </div>
 
@@ -344,6 +350,10 @@
   gap: var(--tint-size-8)
   // The UA [popover] stylesheet sets inset: 0, clear it so left/top apply.
   inset: unset
+  // The popover itself only takes focus as the focus trap's fallback, and
+  // Safari draws its default focus ring around the whole card for that.
+  // Every control inside carries its own focus style.
+  outline: none
   overflow-y: auto
   overscroll-behavior: contain
   animation: datepicker-appear 250ms cubic-bezier(0.42, 1.67, 0.21, 0.90)

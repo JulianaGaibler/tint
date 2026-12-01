@@ -52,8 +52,10 @@
           variant="secondary"
           onclick={() => {
             modalOpen = false
-          }}>Close</Button
+          }}
         >
+          Close
+        </Button>
       </div>
     </Modal>
   </div>
@@ -107,8 +109,10 @@
         onclick={() => {
           modalOpen = false
           queueMicrotask(() => (modalOpen = true))
-        }}>Close, then reopen</Button
+        }}
       >
+        Close, then reopen
+      </Button>
       <Modal bind:open={modalOpen}>
         <div class="content"><p>Content</p></div>
       </Modal>

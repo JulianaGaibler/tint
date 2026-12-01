@@ -109,8 +109,10 @@
                     p.options.length
             const target = list?.children[next] as HTMLElement | undefined
             target?.focus()
-          }}>{p.formatOption(option)}</button
+          }}
         >
+          {p.formatOption(option)}
+        </button>
       {/each}
     </div>
   </div>

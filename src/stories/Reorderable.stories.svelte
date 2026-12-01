@@ -190,9 +190,9 @@
     >
       {#each items as item (item)}
         <li class="list-item">
-          <span class="drag-handle" aria-label="Drag to reorder"
-            >{@html IconDragHandle}</span
-          >
+          <span class="drag-handle" aria-label="Drag to reorder">
+            {@html IconDragHandle}
+          </span>
           <button class="item-content tint--type-input">
             {item}
           </button>
@@ -236,9 +236,9 @@
   <div>
     <h3 class="tint--type">Cross-Container Drag and Drop</h3>
     <p>
-      Drag items between the two groups. Both lists share <code
-        >dropGroup: 'shared'</code
-      >:
+      Drag items between the two groups. Both lists share <code>
+        dropGroup: 'shared'
+      </code>:
     </p>
 
     <div class="cross-container-layout">
@@ -276,9 +276,9 @@
     </div>
 
     <div class="controls">
-      <Button variant="secondary" onclick={resetCrossContainerItems}
-        >Reset</Button
-      >
+      <Button variant="secondary" onclick={resetCrossContainerItems}>
+        Reset
+      </Button>
     </div>
   </div>
 </Story>

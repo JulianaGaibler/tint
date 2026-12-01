@@ -210,10 +210,12 @@
       {#if paletteNameParts}
         <span class="display-value display-value--palette">
           <span class="prefix">{paletteNameParts.prefix}</span><span
-            class="leaf">{paletteNameParts.leaf}</span
-          >{#if paletteNameParts.opacity}<span class="opacity"
-              >{paletteNameParts.opacity}</span
-            >{/if}
+            class="leaf"
+          >
+            {paletteNameParts.leaf}
+          </span>{#if paletteNameParts.opacity}<span class="opacity">
+              {paletteNameParts.opacity}
+            </span>{/if}
         </span>
       {:else}
         <span class="display-value">{displayCss}</span>

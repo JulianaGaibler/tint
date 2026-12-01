@@ -30,6 +30,10 @@ export interface Segment {
   max: number
   /** Digit width for display: 2 for everything but a 4 digit year. */
   pad: number
+  /** Month only: shown as a short name ("Dec") instead of a number. */
+  monthName?: boolean
+  /** Day only: shown without a leading zero ("4", not "04"). */
+  unpadded?: boolean
 }
 
 function digit(
@@ -75,6 +79,18 @@ export function buildSegments(
     )
     const month = digit('month', 1, 12, 2, parts?.month ?? null)
     const year = digit('year', 1, 9999, 4, parts?.year ?? null)
+    if (prefs.monthStyle === 'short') {
+      month.monthName = true
+      day.unpadded = true
+      const space = literal(' ')
+      if (prefs.dateOrder === 'DMY') {
+        return [day, space, month, literal(' '), year]
+      }
+      if (prefs.dateOrder === 'MDY') {
+        return [month, space, day, literal(', '), year]
+      }
+      return [year, space, month, literal(' '), day]
+    }
     if (prefs.dateOrder === 'DMY') {
       return [day, literal(separator), month, literal(separator), year]
     }

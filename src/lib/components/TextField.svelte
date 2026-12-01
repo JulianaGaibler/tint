@@ -351,8 +351,10 @@
           onpointerup={() => (pressed = null)}
           onpointerleave={() => (pressed = null)}
           onpointercancel={() => (pressed = null)}
-          onclick={() => spin(1)}>{@html ChevronUp}</button
+          onclick={() => spin(1)}
         >
+          {@html ChevronUp}
+        </button>
         <button
           type="button"
           tabindex="-1"
@@ -365,8 +367,10 @@
           onpointerup={() => (pressed = null)}
           onpointerleave={() => (pressed = null)}
           onpointercancel={() => (pressed = null)}
-          onclick={() => spin(-1)}>{@html ChevronDown}</button
+          onclick={() => spin(-1)}
         >
+          {@html ChevronDown}
+        </button>
       </div>
     {/if}
     {#if error}

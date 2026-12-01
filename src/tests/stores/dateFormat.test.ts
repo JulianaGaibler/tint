@@ -63,6 +63,7 @@ describe('dateFormat', () => {
       dateOrder: 'DMY',
       hourCycle: 24,
       separator: 'auto',
+      monthStyle: 'numeric',
     })
   })
 
@@ -73,6 +74,7 @@ describe('dateFormat', () => {
     expect(dateFormat.prefs).toEqual({
       dateOrder: 'YMD',
       hourCycle: 24,
+      monthStyle: 'numeric',
       separator: '.',
     })
   })
@@ -104,6 +106,7 @@ describe('dateFormat', () => {
       dateOrder: 'YMD',
       hourCycle: 24,
       separator: 'auto',
+      monthStyle: 'numeric',
     })
     expect(dateFormat.isOverridden).toBe(true)
   })

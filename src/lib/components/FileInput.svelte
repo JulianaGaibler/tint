@@ -112,9 +112,9 @@
     {#if error}
       <span aria-hidden="true" class="warning-icon">{@html IconWarning}</span>
     {/if}
-    <Button small {disabled} onclick={() => element?.click()}
-      >Select file</Button
-    >
+    <Button small {disabled} onclick={() => element?.click()}>
+      Select file
+    </Button>
   </div>
   {#if helperText || error}
     <div

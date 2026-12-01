@@ -33,8 +33,8 @@
         Images will be permanently removed from your account and all synced
         devices
       </p>
-    </Dialog>{/snippet}</Story
->
+    </Dialog>{/snippet}
+</Story>
 
 <Story
   name="Acknowledgment"
@@ -49,8 +49,8 @@
     </Button>
     <Dialog bind:openDialog={openAcknowledgmentDialog} {...args}>
       <p>Images have been deleted</p>
-    </Dialog>{/snippet}</Story
->
+    </Dialog>{/snippet}
+</Story>
 
 <style lang="sass">
   p

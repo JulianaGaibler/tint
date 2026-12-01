@@ -10,6 +10,7 @@
     resolveSeparator,
     type DateOrder,
     type DateSeparator,
+    type MonthStyle,
   } from './prefs.js'
 
   interface Props {
@@ -104,6 +105,34 @@
     })),
   ])
 
+  // Shown in the current date order, since a month style on its own has
+  // nothing to show.
+  function monthStyleExample(style: MonthStyle): string {
+    const order = dateFormat.prefs.dateOrder
+    if (style === 'numeric') {
+      return formatExample(
+        order,
+        resolveSeparator(locale, order, dateFormat.prefs.separator),
+      )
+    }
+    const d = String(today.getDate())
+    const m = new Intl.DateTimeFormat(locale, { month: 'short' }).format(today)
+    const y = String(today.getFullYear())
+    if (order === 'DMY') return `${d} ${m} ${y}`
+    if (order === 'MDY') return `${m} ${d}, ${y}`
+    return `${y} ${m} ${d}`
+  }
+
+  const monthStyleOptions: Option<MonthStyle>[] = $derived([
+    {
+      value: 'default',
+      name: 'Default',
+      example: monthStyleExample(localeDefaults(locale).monthStyle),
+    },
+    { value: 'numeric', name: 'Number', example: monthStyleExample('numeric') },
+    { value: 'short', name: 'Short name', example: monthStyleExample('short') },
+  ])
+
   function done() {
     open = false
     onclose?.()
@@ -134,6 +163,26 @@
           option.value === 'default'
             ? dateFormat.resetField('dateOrder')
             : dateFormat.set({ dateOrder: option.value })}
+      />
+    {/each}
+  </fieldset>
+
+  <fieldset class="group">
+    <legend class="tint--type-input-small">Month</legend>
+    {#each monthStyleOptions as option (option.value)}
+      <LabeledToggleable
+        id="dateformat-month-{option.value}"
+        type="radio"
+        label={option.name}
+        description={option.example}
+        checked={option.value === 'default'
+          ? !dateFormat.isFieldOverridden('monthStyle')
+          : dateFormat.isFieldOverridden('monthStyle') &&
+            dateFormat.prefs.monthStyle === option.value}
+        onchange={() =>
+          option.value === 'default'
+            ? dateFormat.resetField('monthStyle')
+            : dateFormat.set({ monthStyle: option.value })}
       />
     {/each}
   </fieldset>

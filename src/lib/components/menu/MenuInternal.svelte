@@ -22,7 +22,6 @@
     type Vec2,
     type MenuBehaviorType,
     type MenuItem,
-    type ActiveMenu,
     type MenuDisplayState,
     MenuBehavior,
   } from './core/types'
@@ -577,14 +576,16 @@
             data-item={j}
           >
             {#if info.isChecked === true && showLeftGutter}{@html CheckIcon}{/if}
-            {#if info.item.icon}<span class="item-icon" aria-hidden="true"
-                >{@html info.item.icon}</span
-              >{/if}
-            <span
-              >{info.item.label}{#if hint}<span
-                  class="item-hint tint--type-ui-small">{hint}</span
-                >{/if}</span
-            >
+            {#if info.item.icon}<span class="item-icon" aria-hidden="true">
+                {@html info.item.icon}
+              </span>{/if}
+            <span>
+              {info.item.label}{#if hint}<span
+                  class="item-hint tint--type-ui-small"
+                >
+                  {hint}
+                </span>{/if}
+            </span>
             {#if info.hasSubMenu && showRightGutter}{@html ArrowIcon}{/if}
           </li>
         {:else}
