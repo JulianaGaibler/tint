@@ -350,9 +350,8 @@
   gap: var(--tint-size-8)
   // The UA [popover] stylesheet sets inset: 0, clear it so left/top apply.
   inset: unset
-  // The popover itself only takes focus as the focus trap's fallback, and
-  // Safari draws its default focus ring around the whole card for that.
-  // Every control inside carries its own focus style.
+  // The popover is the focus trap's fallback target, and Safari draws a
+  // focus ring around the whole card for it.
   outline: none
   overflow-y: auto
   overscroll-behavior: contain
