@@ -28,6 +28,7 @@ jobs:
           node-version: 24
           # A release build never reads or writes the dependency cache.
           package-manager-cache: false
+          registry-url: https://registry.npmjs.org
       - id: version
         run: |
           version=$(node -p "require('./package.json').version")
